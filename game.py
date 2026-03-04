@@ -1,5 +1,6 @@
 import random
 import time
+from utils import clear
 
 from jogadores.cavaleiro import Cavaleiro
 from inimigos import ZumbiLento, VampiroFraco, LoboSombrio, EspiritoFlamejante, FeiticeiroCorrompido, SenhorDasCinzas
@@ -28,9 +29,12 @@ def mostrar_menu_principal(jogador):
     print("5. Inventário")
     print("6. Sair")
     return input("Escolha: ")
+clear()
+    
 
 def consultar_inv(inv, cav=None):
-    print("\n--- INVENTÁRIO ---")
+    clear()
+    print("--- INVENTÁRIO ---")
     if not inv:
         print("Vazio.")
     else:
@@ -42,6 +46,7 @@ def consultar_inv(inv, cav=None):
                 print(f"{i}. {item.nome} (arma) – dano {item.dano}")
             elif tipo == "armadura":
                 print(f"{i}. {item.nome} (armadura) – defesa +{item.defesa_extra}")
+                
 
     if cav is None:
         input("Enter para voltar…")
@@ -51,7 +56,8 @@ def consultar_inv(inv, cav=None):
     print(f"Arma equipada    : {getattr(cav, 'arma_nome', 'Nenhuma')}")
     print(f"Armadura equipada: {getattr(cav, 'armadura_nome', 'Nenhuma')}")
 
-    esc = input("\nNº do item para usar/equipar ou Enter: ")
+    esc = input("\nNº do item para usar/equipar ou Enter para voltar: ")
+    clear()
     if not esc.isdigit():
         return
     idx = int(esc) - 1
@@ -63,17 +69,29 @@ def consultar_inv(inv, cav=None):
             if item.quantidade <= 0:
                 inv.pop(idx)
         elif tipo == "arma":
-            cav.dano = item.dano
+            clear()
+            cav.dano += item.dano
             cav.arma_nome = item.nome
             print(f"{item.nome} equipada! Dano agora: {cav.dano}")
+            input("\nPressione Enter para continuar...")
+            clear()
         elif tipo == "armadura":
+            clear()
             cav.reducao_dano = item.defesa_extra
             cav.armadura_nome = item.nome
-            print(f"{item.nome} equipada! Redução de dano: {cav.reducao_dano}%")
+            print(f"{item.nome} equipada! Redução de dano: {cav.reducao_dano}")
+            input("\nPressione Enter para continuar...")
+            clear()
     else:
+        clear()
         print("Opção inválida.")
+        input("\nPressione Enter para continuar...")
+        clear()
+        return 0
+        
 
 def escolher_inimigo():
+    clear()
     print("\n--- ESCOLHA SEU DESAFIO ---")
     print("1. Chefe: Senhor das Cinzas")
     print("2. Morto-Vivo (aleatório)")
@@ -90,6 +108,7 @@ def escolher_inimigo():
         ])
 
 def batalha(jogador, inimigo):
+    clear()
     print(f"\nInimigo: {inimigo.nome} apareceu!")
     while jogador.esta_vivo() and inimigo.esta_vivo():
         print("\n" + "-"*60)
@@ -103,26 +122,35 @@ def batalha(jogador, inimigo):
         acao = input("Ação: ")
 
         if acao == "1":
+            clear()
             jogador.atacar(inimigo)
         elif acao == "2":
-            jogador.defender(inimigo.ataque)
+            clear()
+            jogador.entrar_defesa()
         elif acao == "3":
+            clear()
             consultar_inv(jogador.inventario, jogador)
         elif acao == "4":
-            print("Você fugiu da batalha.")
+            print("\nAo tentar fugir o inimigo te atacou!")
+
+            dano_fuga = int(inimigo.dano * 1.5)
+            print(f"\n{inimigo.nome} aproveita a fuga e causa {dano_fuga} de dano!")
+            input("Você conseguiu fugir da batalha.")
+            inimigo.atacar(jogador)
+            clear()
             return
 
         if inimigo.esta_vivo():
             inimigo.atacar(jogador)
 
     if jogador.esta_vivo():
-        print(f"\nVocê derrotou {inimigo.nome} e ganhou {inimigo.recompensa}G!")
+        input(f"Você derrotou {inimigo.nome} e ganhou {inimigo.recompensa}G!")
         jogador.dinheiro += inimigo.recompensa
     else:
         print("\nVocê foi derrotado...")
 
 def main():
-    jogador = Cavaleiro("Cavaleiro", dano=20, armadura="Diamante", resistencia=85)
+    jogador = Cavaleiro("Cavaleiro", dano=20)
     jogador.dinheiro = 100
     jogador.inventario = []
     loja = Loja()
@@ -135,22 +163,29 @@ def main():
             inimigo = escolher_inimigo()
             batalha(jogador, inimigo)
         elif escolha == "2":
+            clear()
             loja.listar_pocoes()
             try:
                 escolha_pocao = int(input("Escolha a poção para comprar: "))
                 loja.vender_pocao(jogador, escolha_pocao)
             except ValueError:
-                print("Entrada inválida.")
+                input("Entrada inválida.")
+                clear()
         elif escolha == "3":
+            clear()
             ferreiro.listar_itens()
             try:
                 escolha_item = int(input("Escolha o item para comprar: "))
                 ferreiro.vender(jogador, escolha_item)
             except ValueError:
-                print("Entrada inválida.")
+                input("Entrada inválida.")
+                clear()
+                
         elif escolha == "4":
+            clear()
             estalagem.descansar(jogador)
         elif escolha == "5":
+            clear()
             consultar_inv(jogador.inventario, jogador)
         elif escolha == "6":
             print("Saindo do jogo...")

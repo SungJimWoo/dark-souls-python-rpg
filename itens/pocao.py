@@ -11,7 +11,7 @@ class Pocao(Item):
     def usar(self, jogador):
         if self.efeito == "cura":
             jogador.saude = min(jogador.saude + self.valor, jogador.vida_maxima)
-            print(f"{jogador.nome} usou {self.nome} e recuperou {self.valor} de vida!")
+            print(f"{jogador.nome} usou {self.nome} e recuperou {self.valor} de vida! {jogador.nome} Recuperou {self.valor} de vida!")
         elif self.efeito == "buff":
             print(f"{jogador.nome} bebe {self.nome}... preparando buff...")
             time.sleep(1)

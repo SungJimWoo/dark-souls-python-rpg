@@ -1,8 +1,9 @@
 from itens.pocao import pocoes_disponiveis, Pocao
+from utils import clear
 
 class Loja:
     def listar_pocoes(self):
-        print("\n--- Loja de Poções ---")
+        print("--- Loja de Poções ---")
         for i, pocao in enumerate(pocoes_disponiveis, 1):
             print(f"{i}. {pocao.nome} ({pocao.efeito}) - Valor: {pocao.valor} - Preço: {pocao.preco}")
 
@@ -14,7 +15,8 @@ class Loja:
             if jogador.dinheiro >= nova_pocao.preco:
                 jogador.dinheiro -= nova_pocao.preco
                 jogador.inventario.append(nova_pocao)
-                print(f"{nova_pocao.nome} foi adicionada ao seu inventário.")
+                input(f"{nova_pocao.nome} foi adicionada ao seu inventário.")
+                clear()
             else:
                 print("Você não tem ouro suficiente.")
         else:

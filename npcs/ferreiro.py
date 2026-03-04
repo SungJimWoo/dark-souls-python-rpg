@@ -1,14 +1,22 @@
 from itens.arma import armas_disponiveis
 from itens.armadura import armaduras_disponiveis
+from utils import clear
 
 class Ferreiro:
     def __init__(self):
         self.inventario = armas_disponiveis + armaduras_disponiveis
 
     def listar_itens(self):
-        print("\n--- Itens disponíveis no ferreiro ---")
-        for i, item in enumerate(self.inventario, 1):
-            print(f"{i}. {item.nome} ({item.tipo}) - Preço: {item.preco}")
+        print("--- Itens disponíveis no ferreiro ---")
+        print("\n--- Armas ---")
+        for i, arma in enumerate(armas_disponiveis, 1):
+            print(f"{i}. {arma.nome} - Preço: {arma.preco}")
+
+        print("\n------------------------------")
+
+        print("\n--- Armaduras ---")
+        for i, armadura in enumerate(armaduras_disponiveis, len(armas_disponiveis) + 1):
+            print(f"{i}. {armadura.nome} - Preço: {armadura.preco}")
 
     def vender(self, jogador, escolha: int):
         if 1 <= escolha <= len(self.inventario):
@@ -16,7 +24,8 @@ class Ferreiro:
             if jogador.dinheiro >= item.preco:
                 jogador.dinheiro -= item.preco
                 jogador.inventario.append(item)
-                print(f"{item.nome} foi adicionado ao seu inventário.")
+                input(f"\n{item.nome} foi adicionado ao seu inventário.")
+                clear()
             else:
                 print("Você não tem ouro suficiente.")
         else:

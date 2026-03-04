@@ -11,7 +11,7 @@ class Minion:
 
     def defender(self, dano_recebido):
         self.vida -= dano_recebido
-        print(f"{self.nome} recebeu {dano_recebido} de dano. Vida restante: {self.vida}")
+        print(f"{self.nome} recebeu {dano_recebido} de dano. Vida restante: {self.vida}\n")
 
     def esta_vivo(self):
         return self.vida > 0

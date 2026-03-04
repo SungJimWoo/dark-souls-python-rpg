@@ -35,6 +35,7 @@ GitHub: https://github.com/SungJimWoo
 dark_souls/
 │
 ├── game.py                   # Código principal do jogo
+├── utils.py                  # Função Clear
 │
 ├── inimigos/                 # Chefes e inimigos normais
 │   ├── __init__.py
